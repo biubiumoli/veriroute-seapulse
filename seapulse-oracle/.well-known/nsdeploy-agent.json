@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "seapulse_oracle",
+  "front_man": "marine_oracle",
+  "available": false,
+  "reason": "This is a static Open Agentic Web bundle; cross-origin agents compose with SeaPulse through its public Action Bridge."
+}

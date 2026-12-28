@@ -1,0 +1,40 @@
+{
+  "name": "VeriRoute Desk",
+  "description": "Maritime Cold-Chain & Disruption Triage Desk on the Open Agentic Web (MVP Profile 0.3), featuring deterministic naval route physics, deny-by-default sly_data privacy isolation, cross-origin SeaPulse telemetry composition, and ECDSA P-256 verifiable advisory receipts.",
+  "url": "https://veriroute-desk.pages.dev/",
+  "version": "0.3.0",
+  "protocol": "open-agentic-web-mvp-0.3",
+  "capabilities": {
+    "streaming": false,
+    "crossOriginActionBridge": true,
+    "publicBridgeActions": ["get_shipment_state"],
+    "cryptographicReceipts": "ECDSA-P256-SHA256"
+  },
+  "skills": [
+    {
+      "id": "get_shipment_state",
+      "name": "Read Public Corridor & Shipment Catalog",
+      "description": "Return public non-PII trade lanes, cold-chain route physics comparisons, and peer oracle link."
+    },
+    {
+      "id": "sync_verified_peer_telemetry",
+      "name": "Sync Verified SeaPulse Marine Telemetry",
+      "description": "Trigger consent-gated cross-origin SeaPulse Action Bridge fetch, verify SHA-256 snapshot and batch digests locally fail-closed, and bind telemetry into corridor physics."
+    },
+    {
+      "id": "select_corridor_comparison",
+      "name": "Select Corridor & Cargo Profile",
+      "description": "Reversibly switch active shipment lane, thermal profile, and cold-chain thermal budget."
+    },
+    {
+      "id": "stage_reroute_draft",
+      "name": "Stage Reroute Draft",
+      "description": "Synthesize deterministic physics and live SeaPulse telemetry into a reviewable reroute draft."
+    },
+    {
+      "id": "issue_reroute_advisory",
+      "name": "Issue Cryptographically Sealed Reroute Advisory",
+      "description": "Irreversibly seal an ECDSA P-256 signed advisory receipt after state_version verification and visitor confirmation."
+    }
+  ]
+}

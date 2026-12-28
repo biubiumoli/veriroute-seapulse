@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "veriroute_desk",
+      "front_man": "route_concierge",
+      "aliases": [
+        "veriroute_desk",
+        "route_concierge"
+      ],
+      "url": "veriroute_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

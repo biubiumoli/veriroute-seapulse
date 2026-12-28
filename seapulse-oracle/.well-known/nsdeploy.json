@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "seapulse_oracle",
+      "front_man": "marine_oracle",
+      "aliases": [
+        "seapulse_oracle",
+        "marine_oracle"
+      ],
+      "url": "seapulse_oracle"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

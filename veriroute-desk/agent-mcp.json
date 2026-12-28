@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "veriroute_desk",
+  "front_man": "route_concierge",
+  "available": false,
+  "reason": "This is a static Open Agentic Web bundle; cross-origin agents read public corridor summaries via the Action Bridge."
+}

@@ -1,0 +1,80 @@
+{
+  "brand": "SeaPulse Marine Oracle",
+  "networks": [
+    {
+      "name": "seapulse_oracle",
+      "front_man": "marine_oracle",
+      "hocon": "./seapulse_oracle.network.json",
+      "description": "Live maritime chokepoint wave, wind, Douglas/Beaufort sea-state, and transit hazard oracle composable by any Open Agentic Web peer.",
+      "tags": [
+        "agentified-website",
+        "maritime-telemetry",
+        "open-meteo",
+        "reusable-peer-oracle"
+      ],
+      "sample_queries": [
+        "What are the current sea state, wave height, and hazard score at Bab el-Mandeb?",
+        "Compare Bab el-Mandeb and Cape of Good Hope transit weather hazards right now.",
+        "Compare North Atlantic Mid corridor against Gibraltar and Dover Strait for storm speed loss.",
+        "Can you book vessel passage or pay Suez Canal transit tolls for my container ship?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Read-only marine telemetry oracle. Exposes public bridge actions via callerOrigins ['*'] and initiates no outbound peer calls."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "seapulse_oracle",
+    "front_man": "marine_oracle",
+    "available": false,
+    "reason": "This is a static Open Agentic Web bundle; cross-origin agents compose with SeaPulse through its public Action Bridge."
+  },
+  "theme": {
+    "primary": "#1b4d6b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "seapulse_oracle",
+        "front_man": "marine_oracle",
+        "aliases": [
+          "seapulse_oracle",
+          "marine_oracle"
+        ],
+        "url": "seapulse_oracle"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_oracle_state",
+      "query_chokepoint_telemetry",
+      "compare_chokepoints"
+    ]
+  }
+}

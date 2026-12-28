@@ -1,0 +1,97 @@
+# Devpost Submission: VeriRoute Desk × SeaPulse Marine Oracle
+
+## Project Title
+
+VeriRoute Desk × SeaPulse Marine Oracle
+
+## Tagline
+
+Two live, interoperable static Open Agentic Websites for maritime cold-chain disruption triage — featuring an anti-spoiler live 4-hop cross-site agent relay, animated SVG cargo vessel rerouting, a 15-second zero-network local walkthrough, interactive What-If naval physics, main-stage 1-byte ECDSA P-256 tamper interception, deny-by-default `sly_data` privacy isolation, and Cognizant's untouched 78-file BYOK runtime.
+
+## Live Production URLs (Cloudflare Pages, HTTPS + CORS `*`)
+
+| Role | Live URL | Network Discovery URL | Action Bridge |
+| :--- | :--- | :--- | :--- |
+| Origin 1: VeriRoute Desk (Operations Workbench) | https://veriroute-desk.pages.dev | https://veriroute-desk.pages.dev/veriroute_desk | https://veriroute-desk.pages.dev/bridge/action-bridge.html |
+| Origin 2: SeaPulse Marine Oracle (Reusable Live Telemetry Peer) | https://seapulse-oracle.pages.dev | https://seapulse-oracle.pages.dev/seapulse_oracle | https://seapulse-oracle.pages.dev/bridge/action-bridge.html |
+
+Machine-readable manifests published on both origins (unified `#1b4d6b` Mist-Stone maritime palette):
+
+- VeriRoute Desk manifest: https://veriroute-desk.pages.dev/agent-manifest.json
+- VeriRoute Desk compiled network: https://veriroute-desk.pages.dev/veriroute_desk.network.json
+- VeriRoute Desk A2A card: https://veriroute-desk.pages.dev/.well-known/agent-card.json
+- SeaPulse Marine Oracle manifest: https://seapulse-oracle.pages.dev/agent-manifest.json
+- SeaPulse Marine Oracle compiled network: https://seapulse-oracle.pages.dev/seapulse_oracle.network.json
+- SeaPulse Marine Oracle A2A card: https://seapulse-oracle.pages.dev/.well-known/agent-card.json
+
+## Inspiration
+
+Pharmaceutical biologics and temperature-sensitive container shipments face acute routing disruptions across chokepoints such as Bab el-Mandeb, the Suez Canal, and the North Atlantic. Choosing between a shorter high-hazard corridor and a longer resilient diversion involves quantitative trade-offs across wave and wind speed loss, cold-chain thermal reserve margins, VLSFO bunker fuel spend, war-risk insurance, and EU ETS carbon exposure.
+
+Existing browser chat wrappers break down under real maritime operations for three reasons. First, language models hallucinate Haversine distances, sea-state classifications, bunker fuel dollars, and cold-chain spoilage math when left to perform arithmetic in prose. Second, contacting third-party telemetry providers silently leaks confidential shipper records or initiates background cross-origin traffic before a human dispatcher consents. Third, once an operational reroute advisory is issued, an unverified chat transcript cannot prove which sea-state snapshot, corridor calculation, or state version backed the decision.
+
+VeriRoute Desk and SeaPulse Marine Oracle address these gaps as a live, interactive pair of static, serverless Open Agentic Websites built directly on the Cognizant Open Agentic Web MVP Profile 0.3 specification.
+
+## What It Does
+
+### Origin 1: VeriRoute Desk (`veriroute-desk.pages.dev`)
+
+VeriRoute Desk is a two-agent (`route_concierge` and `risk_auditor`) maritime cold-chain triage workbench wired to 5 local site actions (`get_shipment_state`, `sync_verified_peer_telemetry`, `select_corridor_comparison`, `stage_reroute_draft`, `issue_reroute_advisory`, mirrored 5/5 in `.well-known/agent-card.json`) plus the cross-origin SeaPulse peer:
+
+- **Anti-Spoiler Pre-Sync State & 15-Second Guided Walkthrough (Zero API Key, Zero Pre-Consent Calls)**: On initial load (`SeaPulse Idle · 0 calls`), VeriRoute frames the voyage honestly as **`Pending Cross-Site Audit`** — an animated SVG cargo vessel glides along the scheduled Suez / Red Sea primary track toward a pulsing amber-crimson hazard beacon at `Bab el-Mandeb` (`UNAUDITED · $185k WAR-RISK`), with zero cross-origin calls sent on load. First-time judges can click **`▶ Watch 15s Walkthrough (Local)`** to watch all four agent beats execute end-to-end inside the browser (`SIMULATED LOCAL REPLAY · 0 NETWORK CALLS`, isolated from live telemetry state), or click **`Run Live Cross-Site Agent`** to trigger the real cross-origin protocol immediately with no API key.
+- **Slim 4-Node Live Agent Relay Strip & Animated Vessel Reroute Choreography**: Visible above the fold at both `1440×900` and `1280×720` (and stacking cleanly into a full-width, zero-truncation `1×4` column on mobile `375×812`), the 4-Node Live Agent Relay visualizes cross-site agency step by step:
+  1. **① VeriRoute Concierge** parses shipment intent and operational constraints.
+  2. **② Local `sly_data` Firewall** flashes emerald (`5 FIELDS STRIPPED · 0 B SENT`) and dispatches a live animated SVG packet across the origin boundary.
+  3. **③ SeaPulse Oracle (Site B)** sequentially pings all 6 chokepoint map beacons (`Malacca → Bab el-Mandeb → Suez North → Gibraltar → Dover Strait → Cape of Good Hope`) with radar ripples and locks each station's live wave/wind badge and `SHA-256 ✓` digest.
+  4. **④ ECDSA P-256 Seal & Reroute** dims the hazard corridor into a dashed line, draws the glowing teal resilient corridor (`stroke-dashoffset`), visibly detaches and sails the cargo vessel onto the **Cape of Good Hope** (or southern Atlantic bypass on the Rotterdam → NY storm scenario), and stamps a **`Before → After` Agent Outcome Bar** using verified `route-physics.js` values (`$185,000` war-risk avoided, live Net Safety Premium, thermal reserve margin, `0 B` leaked).
+- **Main-Stage 1-Byte Tamper Interception, Tamper Lock & Per-Shipment Seal Binding**: Directly beside **`Review & Seal P-256`**, a dedicated **`⚡ Test 1-Byte Tamper`** control mutates `fuel_mt` by `+0.1 MT` on the signed receipt and runs live Web Crypto `verifyAdvisoryReceipt()`. Node ④, the topbar status pill (`Tamper Blocked`), the map corridor (`REROUTE LOCKED · ECDSA P-256 SIGNATURE MISMATCH`), and the main-stage crimson alert banner (`TAMPER INTERCEPTED · ECDSA SIGNATURE MISMATCH (REROUTE BLOCKED)`) snap crimson simultaneously — automatically disabling advisory seal controls until **`Restore Verified Envelope`** restores trust. Sealed advisories are scoped strictly per `shipment_id` and active operating parameters (so switching to an unsealed shipment never leaks a prior shipment's `P-256 Sealed` badge), and routine sealing fails closed whenever the chosen corridor has `thermal_status === "EXCURSION_RISK"` or carries stale rationale.
+- **Interactive Live What-If Physics (`requestAnimationFrame` Preview + Single Commit)**: Drag the **Thermal Budget (`200–1200 h`)** slider, adjust **VLSFO Bunker Fuel (`$450–$900/MT`)**, or toggle **Live Open-Meteo vs Adaptive Storm Stress (`Sim +50% Red Sea Surge` on Asia–Europe / `Sim N. Atlantic Storm` on Transatlantic)** (badged amber when simulated). Pure read-only preview (`previewCorridorWhatIf()`) updates the 4 bold tabular hero numbers smoothly on `input` with zero `state_version` churn, zero SVG rebuilds, and zero peer requests, committing a single `+1` state version only on slider release (`change`).
+- **Dual-Door Agent Experience (Instant Deterministic Agent + Always-Mounted Official Cognizant BYOK Runtime)**:
+  - **Door 1 — Instant Interactive Agent (`Deterministic · 0 LLM Calls`)**: Pure intent parser (`src/intent-parser.js`) accepts typed natural-language queries or 3 one-click scenario chips (`Shanghai → Rotterdam: Suez vs Cape`, `Rotterdam → NY: North Atlantic Storm`, `Out-of-Scope Customs Claim`) to trigger the Consent Card, live cross-origin SeaPulse Action Bridge fetch, What-If updates, or honest scope refusal with zero API keys required.
+  - **Door 2 — Live BYOK Runtime (`Cognizant Unmodified Official`)**: Permanently mounted in the DOM (`#agent-app` never hidden with `display:none`, all 4 `[data-ns-slot]` containers intact) with a real-time **Shared State Mirror Strip** (`State vN · Shipment · Corridor · Bunker Price · SeaPulse SHA-256 · Sealed Status`), 3 Quick-Prompt pills, and in-viewport modal `<dialog>` consent whenever a BYOK turn triggers cross-origin telemetry sync.
+- **Zero Pre-Consent Cross-Origin Traffic, Origin Pinning & Zero-Land-Crossing Cartography**: On initial load, local walkthrough, slider drags, peer drawer target edits, Consent Card open, or Decline, VeriRoute sends **0 HTTP requests** to `seapulse-oracle.pages.dev` or Open-Meteo. `validatePeerOrigin()` enforces `https:` (or loopback `http:` locally), rejects `javascript:`/`null`/credentialed URLs, and locks production origins to the declared `allowed_peers` whitelist. Dynamic-viewport SVG charts (`src/chart-geometry.js`) render 24 Chaikin-smoothed neutral coastlines and cubic Bezier routes verified to achieve **0 land crossings across all 4 routes**.
+
+### Origin 2: SeaPulse Marine Oracle (`seapulse-oracle.pages.dev`)
+
+SeaPulse is an independent, reusable live marine telemetry peer designed so any Open Agentic Website can compose with it without custom glue code:
+
+- **Live Dual-Ring Sonar Global 8-Chokepoint SVG Map (`src/world-coastlines.js`)**: Renders Chaikin-smoothed neutral global coastlines plotting all 8 live chokepoint beacons (`malacca`, `bab_el_mandeb`, `suez_north`, `cape_good_hope`, `gibraltar`, `english_channel`, `panama_pacific`, `north_atlantic_mid`) with staggered dual-ring sonar ripples, radar coverage circles, an explicit **`Hazard Index (0–100)`** legend (`H0–24 Low · H25–49 Mod · H50–74 High · H75–100 Severe`), and a pulsing real-time listener pill (**`Listening for Verified Cross-Origin Queries · 8/8 SHA-256 Digest Verified`**). Clicking any map beacon or card focuses its live wave height, wind speed, Kwon speed-loss factor, WMO Douglas/Beaufort scales, and canonical SHA-256 digest with a 1-click **`Copy SHA-256`** button in the Focused Station Bar.
+- **Scannable `0 px` Subgrid & Progressive Disclosure**: Auto-syncs all 8 stations on page load using calm cool-grey `Low` chips so only `Moderate / High / Severe` stations carry alert color, laid out in a `0 px`-aligned CSS Grid Subgrid. Raw Action Bridge URLs, manifest SHA-256 fingerprint (`sha256:8bcdd206f768bd6f…6f4a0d0c`), cross-chokepoint comparator, HOCON snippet, and digest-verified JSON payload sit inside a collapsed-by-default **Developer & Action Bridge Inspector** drawer.
+- **Live Open-Meteo Feeds & Public Read-Only Action Bridge (`callerOrigins: ["*"]`)**: Queries live 72-hour Open-Meteo Marine and Weather Forecast feeds with a 4-second timeout and strict null/range validation, publishing 3 public read-only actions (`get_oracle_state`, `query_chokepoint_telemetry`, `compare_chokepoints`) over Cognizant's unmodified Action Bridge with CORS `*` headers and SHA-256 content-integrity digests on every reading.
+
+## Cognizant Open Agentic Web MVP Profile 0.3 Compliance
+
+| Spec Requirement | Implementation in VeriRoute Desk × SeaPulse Marine Oracle |
+| :--- | :--- |
+| Unmodified official runtime | Both deployments ship Cognizant's unmodified `agentify-website` starter runtime, byte-identical to `cognizant-ai-labs/agentic-web` commit `87a5054d` (`skills/agentify-website/runtime/`, official derivative of `nsdeploy@53a787c`), covering 39 files per origin and 78 file instances in total (`0 bytes diff`). |
+| Official builder compilation | `build_network.mjs --check` exits `0` with `0 errors, 0 warnings` on both `seapulse_oracle.hocon` (3 site actions) and `veriroute_desk.hocon` (5 site actions). |
+| Static discovery bundle | Both origins publish `agent-manifest.json` (`#1b4d6b`), `<name>.network.json`, `agent-mcp.json`, `links.json`, `.well-known/nsdeploy.json`, `.well-known/nsdeploy-agent.json`, `.well-known/agent-card.json` (5/5 skills parity), and scoped `_headers` (`Access-Control-Allow-Origin: *` + `/` & `/index.html` Trusted Types CSP while keeping `/bridge/*` embeddable). |
+| Real two-origin composition | `veriroute-desk.pages.dev` connects to `seapulse-oracle.pages.dev/seapulse_oracle` via `ActionBridgeClient` over hidden iframe `postMessage` (`bridge/action-bridge.html`), with bridge asset origin locked via official `sameOriginAsset()`. |
+| Effect taxonomy & human gate | Read (`get_shipment_state`, SeaPulse reads), reversible write (`sync_verified_peer_telemetry`, `select_corridor_comparison`, `stage_reroute_draft`), and irreversible write (`issue_reroute_advisory`) enforced by site action registry, optimistic `expected_version` locking, and native `<dialog>` confirmation. |
+| Privacy boundary (`sly_data`) | `allow.to_downstream.sly_data: false`, `peer_policy.mode: "closed"`, allowlist-only outbound filter rejecting `"*"` and `api_key`, `confidential_bytes=0` (`outbound_sly_bytes=0`), explicit `status=sent`/`declined`/`error` logging, and expanded token/key trace redaction. |
+| Out-of-scope refusal | Both Instant Interactive Agent and Cognizant BYOK agent networks explicitly refuse binding customs/legal rulings, insurance claims, canal toll payments, and AIS vessel helm commands without invoking write tools or mutating state. |
+
+## How We Built It
+
+1. **Pure Deterministic Domain & Agency Modules**: Engineered zero-dependency static ES modules (`src/marine-telemetry.js`, `src/world-coastlines.js`, `src/chart-geometry.js`, `src/route-physics.js`, `src/agency-choreography.js`, `src/intent-parser.js`, `src/privacy-guard.js`, `src/crypto-receipt.js`) with zero DOM side effects on import so every physics calculation, 4-hop relay state transition, tamper mutation, intent parse, and cryptographic signature runs identically in browsers and Node 22+ tests.
+2. **Official Network Compilation**: Authored `seapulse_oracle.hocon` and `veriroute_desk.hocon` with strict action schemas (`site-actions.js`, `bridge/bridge-actions.js`) and validated both bundles via Cognizant's official `build_network.mjs --check`.
+3. **Live Agency Mist-Stone Workbench UI**: Built a high-contrast maritime operations hierarchy (`#f6f7f5` stone ground, `#1b4d6b` marine accent, slim 4-node agent relay strip, SVG vessel motion & radar ripples, `Before → After` outcome bar, main-stage 1-byte tamper control, zero `innerHTML` for strict Trusted Types CSP compliance, and responsive mobile support down to `375×812` with `0 px` horizontal overflow).
+4. **End-to-End, Cartographic, Agency, Security & Multi-Viewport Verification**: Built a **67-test** Node unit/geometry/agency/security suite (`tests/veriroute-core.test.mjs`) and a live multi-viewport Playwright E2E suite (`tests/dual-origin.e2e.py`) verifying `1440×900`, `1280×720`, and `375×812` (`0.0 px` Zero-CLS across all 11 named states and all 36 combinatorial live DOM states, including element-level clipping and sibling-overlap checks) directly against both production Cloudflare Pages HTTPS origins.
+
+## Challenges We Ran Into
+
+- **Making Cross-Site Multi-Agent Agency Visibly Unmistakable Without Spoiling Load or Violating Zero Pre-Consent**: Earlier builds computed and displayed the Cape recommendation immediately on load, making cross-site agent resolution look like a static calculator. Separating visual audit state (`pending_audit` -> `relaying` -> `verified_reroute` -> `tamper_blocked`) from pure deterministic physics while isolating 15s local walkthrough replay telemetry (`agencyVisual.replayTelemetryById`) from live SeaPulse state (`App.page.telemetryById`) eliminated spoiler-on-load while keeping pre-consent cross-origin network traffic at strictly `0` requests.
+- **Preventing State-Version Churn & SVG Rebuilds During Live Slider Drags**: Calling `selectCorridorComparison()` on every `input` event would bump `state_version` dozens of times per drag and invalidate an active agent's `expected_version`. Pure read-only `previewCorridorWhatIf()` driven by `requestAnimationFrame` on `input` commits a single `+1` state version only on slider release (`change`).
+- **Keeping All Controls Above the Fold Across `1440×900` and `1280×720` Under Strict Trusted Types CSP**: Fitting the 4-Node Live Agent Relay Strip, animated Maritime Corridor Chart, Decision Card, and main-stage 1-byte tamper action cleanly inside desktop viewports (`cta_bottom=757 px` at `1440×900`, `presync_cta_bottom=715 px` at `1280×720`) while enforcing zero `innerHTML` and keeping `78/78` official `runtime/` files at `0 bytes diff` required disciplined vertical rhythm and pure SVG/DOM construction.
+
+## Verification & Metrics
+
+- **Automated Unit, Cartography, Agency, What-If & Security Suite (`tests/veriroute-core.test.mjs`)**: **`67 / 67` passing (`0` failures)** covering Haversine + Kwon physics, dynamic cargo-profile thermal-cap recalculation (`860 h` Biologics → `757 h` Cryo mRNA → `722 h` Perishables), cargo-preserving `Run Live Cross-Site Agent` intents, fail-closed `EXCURSION_RISK` corridor & stale-rationale sealing rejection, honest `WMO Fallback SHA-256` labeling & `.every()` cross-lane audit completeness, strict `validatePeerOrigin` enforcement across all peer paths, per-shipment `P-256 Sealed` binding & tamper lock, 4-node relay state transitions, pure `buildAgentOutcomeSummary`, 15s local walkthrough zero-network choreography contract, main-stage 1-byte tamper block & restore, live What-If fuel/thermal/adaptive-storm math & pure preview non-mutation, deterministic maritime intent routing & scope refusal, SeaPulse global coastline/beacon viewport projection, **0 land crossings across all 4 routes (Test 42)**, `sameOriginAsset` bridge origin lock, `canonicalJson` `undefined` rejection, `AQ.`/`gsk_`/`token`/`private_key` scrubbing, `sly_data` leak blocking (`confidential_bytes=0`), concurrent double-issuance mutex, 17 cryptographic mutation vectors + issuer JWK pinning, full multi-agent `runAgent` chain, scoped `_headers` CSP audit, zero `<details open>`, accurate `SHA-256 Digest Verified` terminology, and zero `innerHTML` hygiene.
+- **Official Cognizant Builder & Runtime Integrity**: `build_network.mjs --check` exits `0` (`0 errors, 0 warnings`) on both sites; both deployments ship Cognizant's unmodified `agentify-website` starter runtime, byte-identical to `cognizant-ai-labs/agentic-web` commit `87a5054d` (`skills/agentify-website/runtime/`, official derivative of `nsdeploy@53a787c`), covering 39 files per origin and 78 file instances in total (`0 bytes diff`).
+- **Reproducible Live Dual-Origin Multi-Viewport Playwright E2E (`tests/dual-origin.e2e.py`)**: Verified live against `https://veriroute-desk.pages.dev` and `https://seapulse-oracle.pages.dev` at `1440×900`, `1280×720`, and `375×812` with `0` console/page/network errors, `0 px` overflow, `0` clipped elements & `0` sibling overlaps, `0` pre-consent calls across load + `Cryo mRNA` decline + 15s local walkthrough + Consent Card + Decline + 20 slider drags, `0` open drawers on initial load, live 4-hop relay + animated vessel flip (`primary` -> `resilient`), live `6/6` SHA-256 verification, live ECDSA P-256 sealing, main-stage 1-byte tamper lock + clean restore, and per-shipment sealed isolation.
+
+## What's Next
+
+- Add multi-vessel fleet batch triage while preserving per-shipment `sly_data` vaults and independent version counters.
+- Publish verifiable SeaPulse snapshot archives to a public transparency log so third-party insurers and cold-chain auditors can verify historical advisories offline months after voyage completion.
+- Expand SeaPulse chokepoint coverage to include Kiel Canal, Bosporus Strait, and St. Lawrence Seaway with ice-cover telemetry.

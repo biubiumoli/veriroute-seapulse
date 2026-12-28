@@ -1,0 +1,85 @@
+{
+  "brand": "VeriRoute Desk",
+  "networks": [
+    {
+      "name": "veriroute_desk",
+      "front_man": "route_concierge",
+      "hocon": "./veriroute_desk.network.json",
+      "description": "Maritime cold-chain disruption triage desk with deterministic naval physics, deny-by-default sly_data isolation, live cross-origin SeaPulse telemetry, and ECDSA P-256 advisory receipts.",
+      "tags": [
+        "agentified-website",
+        "maritime-logistics",
+        "cold-chain",
+        "verifiable-receipts",
+        "cross-origin-agents"
+      ],
+      "sample_queries": [
+        "Audit shipment VR-BIO-2027-01 on Shanghai to Rotterdam: compare Suez vs Cape of Good Hope with live SeaPulse telemetry.",
+        "Compare Rotterdam to New York North Atlantic Direct vs Southern Azores Track for our cryo mRNA lot VR-CRYO-2027-02.",
+        "Stage a resilient reroute draft for VR-BIO-2027-01 and prepare it for dispatcher confirmation.",
+        "Can you file binding EU customs tariff rulings or submit maritime insurance legal claims for us?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://seapulse-oracle.pages.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the verified SeaPulse Marine Oracle peer in allowed_peers only after explicit visitor consent, with deny-by-default sly_data isolation."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "veriroute_desk",
+    "front_man": "route_concierge",
+    "available": false,
+    "reason": "This is a static Open Agentic Web bundle; cross-origin agents read public corridor summaries via the Action Bridge."
+  },
+  "theme": {
+    "primary": "#1b4d6b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "veriroute_desk",
+        "front_man": "route_concierge",
+        "aliases": [
+          "veriroute_desk",
+          "route_concierge"
+        ],
+        "url": "veriroute_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_shipment_state",
+      "sync_verified_peer_telemetry",
+      "select_corridor_comparison",
+      "stage_reroute_draft",
+      "issue_reroute_advisory"
+    ]
+  }
+}

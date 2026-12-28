@@ -1,0 +1,29 @@
+{
+  "name": "SeaPulse Marine Oracle",
+  "description": "Independent Open Agentic Web peer providing live Open-Meteo marine wave/wind telemetry, Douglas/Beaufort sea-state classification, transit hazard scores, and SHA-256 digest-verified snapshots across 8 global maritime chokepoints.",
+  "url": "https://seapulse-oracle.pages.dev/",
+  "version": "0.3.0",
+  "protocol": "open-agentic-web-mvp-0.3",
+  "capabilities": {
+    "streaming": false,
+    "crossOriginActionBridge": true,
+    "callerOrigins": ["*"]
+  },
+  "skills": [
+    {
+      "id": "get_oracle_state",
+      "name": "Get Oracle Catalog & State",
+      "description": "Return all 8 maritime chokepoints with verified coordinates and telemetry metadata."
+    },
+    {
+      "id": "query_chokepoint_telemetry",
+      "name": "Query Chokepoint Telemetry",
+      "description": "Fetch live marine wave/swell and 10m wind/gust telemetry with Douglas, Beaufort, hazard score, speed-penalty factor, and SHA-256 digest."
+    },
+    {
+      "id": "compare_chokepoints",
+      "name": "Compare Maritime Chokepoints",
+      "description": "Compare 2 to 8 global chokepoints in parallel and rank them by composite transit hazard score."
+    }
+  ]
+}

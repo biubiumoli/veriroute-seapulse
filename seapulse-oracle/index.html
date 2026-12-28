@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SeaPulse Marine Oracle — Live Global Chokepoint Telemetry Peer</title>
+  <meta name="description" content="Independent static marine oracle streaming live Open-Meteo hazards with SHA-256 proofs across 8 global maritime chokepoints for any Open Agentic Website." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%231b4d6b'/%3E%3Ctext x='18' y='23' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='15' fill='%23fff'%3ESP%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">SP</div>
+        <div class="brand-copy">
+          <span class="brand-title">SeaPulse Marine Oracle</span>
+          <span class="brand-sub">Site B &middot; Marine Hazard Peer</span>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span id="topbar-feed-pill" class="pill pill-status-neutral" role="status">Syncing 8/8&hellip;</span>
+        <a class="pill pill-companion" href="https://veriroute-desk.pages.dev/" target="_blank" rel="noopener">Open VeriRoute Desk (Site A) &nearr;</a>
+        <button id="btn-topbar-dev" class="btn-topbar-drawer" type="button" aria-expanded="false" aria-controls="bridge-inspector-drawer">Developer &amp; Action Bridge &#9662;</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Compact 5-Second Hero Strip -->
+    <section class="hero-strip" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <h1 id="hero-heading">Live Global Chokepoint Sea-State Oracle</h1>
+        <p class="lead">Independent static marine oracle streaming live Open-Meteo hazards with SHA-256 proofs for any agentic site.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="btn-refresh-all" class="btn btn-primary btn-sm" type="button">Refresh All 8</button>
+        <button id="btn-compare-suez-cape" class="btn btn-secondary btn-sm" type="button">Local Compare: Suez vs Cape</button>
+        <button id="btn-compare-atlantic" class="btn btn-secondary btn-sm" type="button">Local Compare: North Atlantic</button>
+      </div>
+    </section>
+
+    <!-- ABOVE-THE-FOLD FOCAL POINT: Interactive Global 8-Chokepoint SVG Map + Focused Inspector -->
+    <section class="panel map-hero-panel" aria-labelledby="global-map-heading">
+      <div class="panel-head">
+        <div class="map-head-left">
+          <h2 id="global-map-heading">Interactive Global Chokepoint Map</h2>
+          <span id="oracle-listener-badge" class="listener-live-pill" role="status">
+            <span class="listener-pulse-dot" aria-hidden="true"></span>
+            <span id="oracle-listener-text">Listening for Verified Cross-Origin Queries &middot; SHA-256 Digest Verified</span>
+          </span>
+        </div>
+        <div class="legend" aria-label="Hazard Index 0 to 100 risk bands">
+          <span class="legend-index-label">Hazard Index (0&ndash;100):</span>
+          <span class="band-chip band-low">H0&ndash;24 Low</span>
+          <span class="band-chip band-moderate">H25&ndash;49 Mod</span>
+          <span class="band-chip band-high">H50&ndash;74 High</span>
+          <span class="band-chip band-severe">H75&ndash;100 Severe</span>
+        </div>
+      </div>
+      <div class="hazard-legend-hint" aria-label="Hazard Index scale explanation">
+        <span><strong>Hazard Index (0&ndash;100)</strong> scores live Open-Meteo wave, swell, wind &amp; gusts (0 = calm, 100 = extreme storm). Click any beacon to inspect Douglas/Beaufort &amp; SHA-256 digest.</span>
+      </div>
+
+      <div class="world-map-wrap">
+        <svg id="seapulse-global-map-svg" viewBox="0 0 1120 385" role="img" aria-label="Interactive global map of 8 maritime chokepoints with live Open-Meteo hazard beacons"></svg>
+      </div>
+
+      <!-- Selected Chokepoint Detail Spotlight -->
+      <div id="map-focused-station" class="focused-station-bar" aria-live="polite">
+        <div class="focused-station-left">
+          <div class="focused-title-row">
+            <span id="focused-risk-chip" class="band-chip band-low">Syncing</span>
+            <strong id="focused-name">Bab el-Mandeb / Red Sea</strong>
+            <span id="focused-coords" class="focused-coords">12.58&deg;N, 43.33&deg;E &middot; Red Sea &amp; Gulf of Aden</span>
+          </div>
+          <div class="focused-digest-row">
+            <span id="focused-scales" class="focused-scales-text">Loading Douglas / Beaufort scales&hellip;</span>
+            <code id="focused-digest" class="focused-digest-code" title="">awaiting live digest&hellip;</code>
+            <button id="btn-copy-focused-digest" class="btn-copy-digest" type="button" title="Copy full SHA-256 integrity digest">Copy SHA-256</button>
+          </div>
+        </div>
+        <div class="focused-metrics-row" id="focused-metrics-row"></div>
+        <div class="focused-actions">
+          <button id="btn-focused-refresh" class="btn btn-secondary btn-sm" type="button">Refresh Station</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scannable 8-Station Live Hazard Summary Grid (0px Subgrid, progressive detail on click) -->
+    <section class="panel" aria-labelledby="chokepoints-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="chokepoints-heading">8-Chokepoint Live Hazard Summary</h2>
+          <p class="panel-desc">Auto-synced live Open-Meteo feeds. Click any station to inspect Douglas/Beaufort, 72h peak, and SHA-256 proof.</p>
+        </div>
+        <span id="oracle-feed-status" class="status-badge status-neutral">Syncing 8 live stations&hellip;</span>
+      </div>
+      <div id="chokepoint-grid" class="chokepoint-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- Collapsed-by-Default Developer & Action Bridge Drawer -->
+    <section class="panel inspector-panel" aria-labelledby="inspector-heading">
+      <details id="bridge-inspector-drawer" class="bridge-inspector-drawer">
+        <summary class="inspector-summary">
+          <div class="inspector-summary-copy">
+            <h2 id="inspector-heading">Developer &amp; Action Bridge Inspector</h2>
+            <span id="inspector-summary-meta" class="inspector-meta">Network URL, Manifest SHA-256, 3 bridge read actions, cross-chokepoint comparator, HOCON &amp; raw JSON payload.</span>
+          </div>
+          <span id="inspector-summary-pill" class="panel-tag">Action Bridge &middot; CORS * &#9662;</span>
+        </summary>
+
+        <div class="drawer-protocol-strip">
+          <div class="meta-row">
+            <span class="meta-label">Network URL</span>
+            <code id="oracle-network-url" class="meta-code">/seapulse_oracle</code>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Manifest SHA-256</span>
+            <code id="oracle-manifest-hash" class="meta-code">computing&hellip;</code>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Discovery</span>
+            <a class="meta-link" href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json &nearr;</a>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Bridge Reads (<code>callerOrigins [&ldquo;*&rdquo;]</code>)</span>
+            <div class="bridge-read-chips">
+              <code class="code-chip">get_oracle_state</code>
+              <code class="code-chip">query_chokepoint_telemetry</code>
+              <code class="code-chip">compare_chokepoints</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="workspace-grid inspector-body">
+          <div class="inspector-col">
+            <div class="inspector-col-head">
+              <h3>Cross-Chokepoint Hazard Comparator</h3>
+              <span class="panel-tag">compare_chokepoints</span>
+            </div>
+            <div id="compare-selector" class="compare-selector"></div>
+            <div class="compare-actions">
+              <button id="btn-run-compare" class="btn btn-primary btn-sm" type="button">Compare Selected</button>
+              <span id="compare-summary-meta" class="muted-note"></span>
+            </div>
+            <div id="compare-output" class="compare-output">
+              <p class="empty-state">Running initial chokepoint comparison&hellip;</p>
+            </div>
+          </div>
+
+          <div class="inspector-col">
+            <div class="inspector-col-head">
+              <h3>Partner HOCON &amp; Verified JSON Payload</h3>
+              <span class="panel-tag">SHA-256</span>
+            </div>
+            <div class="protocol-box">
+              <div class="protocol-box-title">Partner HOCON Reference</div>
+              <pre id="peer-hocon-snippet" class="code-block">"tools": [
+  "https://seapulse-oracle.pages.dev/seapulse_oracle"
+]
+"link_labels": {
+  "https://seapulse-oracle.pages.dev/seapulse_oracle": "SeaPulse Marine Oracle"
+}</pre>
+            </div>
+            <div class="protocol-box protocol-box-grow">
+              <div class="protocol-box-title">Latest Digest-Verified Bridge Payload</div>
+              <pre id="latest-payload-json" class="code-block code-scroll">Loading live SHA-256 digest-verified payload&hellip;</pre>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Always-Mounted Official Cognizant BYOK Runtime (78/78 Unmodified) -->
+    <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="assistant-heading">Live BYOK Runtime (Cognizant Unmodified Official)</h2>
+          <p class="panel-desc">Query live sea state or multi-chokepoint comparisons in natural language via <strong>&#9881; AI model settings</strong>.</p>
+        </div>
+        <span class="panel-tag">3 Read-Only Actions</span>
+      </div>
+      <p id="assistant-status" class="assistant-status-compact" role="status">Connecting Cognizant official runtime&hellip;</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>SeaPulse Marine Oracle &middot; Open Agentic Web MVP Profile 0.3 &middot; Site B Telemetry Peer</span>
+      <span>Live Open-Meteo Marine &amp; Forecast APIs &middot; Deterministic WMO fallback &middot; Zero private data stored</span>
+    </div>
+  </footer>
+</body>
+</html>

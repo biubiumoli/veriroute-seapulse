@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VeriRoute Desk &times; SeaPulse — Open Agentic Maritime Cold-Chain Workbench</title>
+  <meta name="description" content="Autonomous cold-chain rerouting across two static Open Agentic Websites with live Open-Meteo hazards verified locally, zero private data shared, and ECDSA P-256 receipts." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%231b4d6b'/%3E%3Ctext x='18' y='23' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='15' fill='%23fff'%3EVR%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">VR</div>
+        <div class="brand-copy">
+          <span class="brand-title">VeriRoute Desk</span>
+          <span class="brand-sub">Site A &middot; Maritime Cold-Chain Desk</span>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <a id="peer-origin-link" class="pill pill-companion" href="https://seapulse-oracle.pages.dev/" target="_blank" rel="noopener">SeaPulse Oracle (Site B) &nearr;</a>
+        <span id="topbar-live-pill" class="pill pill-status-idle" role="status">SeaPulse Idle &middot; 0 calls</span>
+        <button id="btn-topbar-proofs" class="btn-topbar-drawer" type="button" aria-expanded="false" aria-controls="proof-audit-drawer">Protocol &amp; Proofs &#9662;</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Compact 5-Second Hero + Inline 3-Step Journey Rail -->
+    <section class="hero-strip" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <h1 id="hero-heading">Verifiable Maritime Cold-Chain Rerouting</h1>
+        <p class="lead">Autonomous cold-chain rerouting across two static sites &mdash; live ocean hazards verified locally, zero private data shared.</p>
+      </div>
+      <ol id="journey-rail" class="journey-rail" aria-label="Three-step verification flow">
+        <li class="journey-step is-active" data-journey="ask"><span class="journey-dot" aria-hidden="true"></span><span>1. Ask &amp; Sync</span></li>
+        <li class="journey-step" data-journey="sync"><span class="journey-dot" aria-hidden="true"></span><span>2. Compare Physics</span></li>
+        <li class="journey-step" data-journey="seal"><span class="journey-dot" aria-hidden="true"></span><span>3. Seal P-256</span></li>
+      </ol>
+    </section>
+
+    <!-- Door 1: Instant Interactive Agent Command Strip (Above the Fold) -->
+    <section class="panel command-strip" aria-labelledby="command-heading">
+      <div class="command-row">
+        <div class="command-title-inline">
+          <h2 id="command-heading">Instant Interactive Agent</h2>
+          <span class="command-honest-tag">Deterministic &middot; 0 LLM Calls</span>
+        </div>
+        <form id="instant-agent-form" class="instant-form" novalidate>
+          <label class="sr-only" for="instant-agent-input">Ask a maritime routing or what-if question</label>
+          <input
+            id="instant-agent-input"
+            class="instant-input"
+            type="text"
+            placeholder="Try: &ldquo;Audit Shanghai &rarr; Rotterdam vaccines at $780/MT&rdquo;, &ldquo;700h budget&rdquo;, or &ldquo;File EU customs claim&rdquo;&hellip;"
+            autocomplete="off"
+          />
+          <button id="btn-instant-ask" class="btn btn-primary btn-sm" type="submit">Run</button>
+        </form>
+        <a id="btn-jump-byok" class="btn btn-secondary btn-sm byok-door-link" href="#assistant">Live BYOK Runtime &darr;</a>
+      </div>
+
+      <div class="prompt-chips-row" aria-label="One-click maritime queries">
+        <span class="chips-label">Scenarios:</span>
+        <button id="scenario-suez-cape" class="prompt-chip" type="button" data-scenario="suez_cape" data-query="Audit Shanghai → Rotterdam vaccines: Suez vs Cape">Shanghai &rarr; Rotterdam: Suez vs Cape</button>
+        <button id="scenario-atlantic" class="prompt-chip" type="button" data-scenario="atlantic_storm" data-query="Stress-test Rotterdam → NY North Atlantic storm">Rotterdam &rarr; NY: North Atlantic Storm</button>
+        <button id="scenario-refusal" class="prompt-chip prompt-chip-warn" type="button" data-scenario="out_of_scope" data-query="File an EU customs legal tariff claim">Out-of-Scope Customs Claim</button>
+        <button id="btn-walkthrough-top" class="btn btn-walkthrough-subtle btn-xs walkthrough-chip-btn" type="button">&#9654; Watch 15s Walkthrough (Local)</button>
+      </div>
+
+      <!-- Inline Dynamic Consent Card / Agent Decision Brief / Scope Refusal -->
+      <div id="live-workflow-stage" class="workflow-stage" hidden>
+        <div id="consent-card-slot" class="consent-card" role="region" aria-labelledby="consent-card-title" hidden>
+          <div class="consent-header">
+            <div>
+              <span class="consent-eyebrow">Cross-Origin Peer Consent Required &middot; 0 Requests Sent Yet</span>
+              <h3 id="consent-card-title" tabindex="-1">Allow VeriRoute Desk to fetch live sea state from SeaPulse Oracle?</h3>
+            </div>
+            <code id="consent-origin-pill" class="consent-origin-code"></code>
+          </div>
+          <div class="consent-grid">
+            <div class="consent-box">
+              <div class="consent-box-label">Outbound Cross-Origin Request</div>
+              <dl class="consent-dl">
+                <dt>Manifest Pinning</dt>
+                <dd><code id="consent-manifest-sha">Pinned via SHA-256 ONLY after Approval (0 requests sent)</code></dd>
+                <dt>Bridge Action</dt>
+                <dd><code id="consent-bridge-action">compare_chokepoints</code> (read-only iframe bridge)</dd>
+                <dt>Public Payload (&le;140 chars)</dt>
+                <dd><code id="consent-request-preview"></code></dd>
+              </dl>
+            </div>
+            <div class="consent-box consent-box-shield">
+              <div class="consent-box-label">Deny-by-Default <code>sly_data</code> Shield</div>
+              <p class="shield-caption">0 bytes of private shipper data leave this browser:</p>
+              <ul id="consent-blocked-list" class="blocked-list"></ul>
+            </div>
+          </div>
+          <div class="consent-actions">
+            <button id="btn-consent-approve" class="btn btn-primary btn-sm" type="button">Approve &amp; Sync Live SeaPulse</button>
+            <button id="btn-consent-decline" class="btn btn-secondary btn-sm" type="button">Decline Peer Call</button>
+          </div>
+        </div>
+
+        <div id="refusal-banner" class="refusal-banner" hidden>
+          <span id="refusal-banner-text" class="refusal-banner-text"></span>
+          <button id="btn-dismiss-refusal" class="btn-text refusal-dismiss-btn" type="button" aria-label="Dismiss refusal notice">Dismiss &#10005;</button>
+        </div>
+
+        <div id="agent-reply-card" class="agent-reply-card" hidden>
+          <div class="agent-reply-main">
+            <div class="agent-reply-meta">
+              <span id="agent-reply-tag" class="reply-tag">Verified Sync</span>
+              <strong id="agent-reply-headline">Corridor audit ready</strong>
+            </div>
+            <p id="agent-reply-body" class="agent-reply-body"></p>
+          </div>
+          <div class="agent-reply-actions">
+            <button id="btn-agent-sync-now" class="btn btn-secondary btn-sm" type="button" hidden>Sync Live SeaPulse</button>
+            <button id="btn-jump-to-seal" class="btn btn-primary btn-sm" type="button">Review &amp; Seal P-256 &rarr;</button>
+            <button id="btn-dismiss-stage" class="btn-text" type="button" aria-label="Dismiss agent brief">Dismiss</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slim 4-Node Live Cross-Site Agent Relay Strip (Always Visible Above the Fold) -->
+    <section id="agent-relay-strip" class="panel relay-strip" aria-label="Four-hop cross-site agent relay status">
+      <div class="relay-strip-head">
+        <div class="relay-head-left">
+          <span class="relay-eyebrow">4-Hop Agent Relay</span>
+          <span id="relay-caption" class="relay-caption" role="status">Scheduled primary voyage is unaudited. Run Live Site B Sync or watch the 15s Local Walkthrough.</span>
+        </div>
+        <div class="relay-head-right">
+          <span id="relay-mode-badge" class="relay-mode-badge is-standby">STANDBY &middot; 0 EXTERNAL CALLS</span>
+          <button id="btn-walkthrough-go-live" class="btn btn-primary btn-xs" type="button" hidden>Go Live &rarr;</button>
+        </div>
+      </div>
+      <div class="relay-nodes-row">
+        <div id="relay-node-concierge" class="relay-node is-idle" data-relay-node="concierge">
+          <span class="relay-step-num" aria-hidden="true">1</span>
+          <div class="relay-node-body">
+            <span class="relay-node-title">VeriRoute Concierge</span>
+            <span class="relay-node-detail">Parses shipment intent</span>
+          </div>
+        </div>
+        <svg id="relay-link-12" class="relay-connector" viewBox="0 0 36 14" aria-hidden="true">
+          <line class="relay-line" x1="2" y1="7" x2="34" y2="7" />
+          <circle class="relay-pulse-dot" cx="4" cy="7" r="3" />
+        </svg>
+        <div id="relay-node-firewall" class="relay-node is-idle" data-relay-node="firewall">
+          <span class="relay-step-num" aria-hidden="true">2</span>
+          <div class="relay-node-body">
+            <span class="relay-node-title">Local sly_data Firewall</span>
+            <span class="relay-node-detail">5 private fields &middot; 0 B sent</span>
+          </div>
+        </div>
+        <svg id="relay-link-23" class="relay-connector relay-connector-bridge" viewBox="0 0 42 14" aria-hidden="true">
+          <line class="relay-line" x1="2" y1="7" x2="40" y2="7" />
+          <line class="relay-origin-bar" x1="21" y1="1.5" x2="21" y2="12.5" />
+          <circle class="relay-pulse-dot" cx="4" cy="7" r="3.2" />
+        </svg>
+        <div id="relay-node-seapulse" class="relay-node is-idle" data-relay-node="seapulse">
+          <span class="relay-step-num" aria-hidden="true">3</span>
+          <div class="relay-node-body">
+            <span class="relay-node-title">SeaPulse Oracle (Site B)</span>
+            <span class="relay-node-detail">Cross-origin &middot; 0 calls</span>
+          </div>
+        </div>
+        <svg id="relay-link-34" class="relay-connector" viewBox="0 0 36 14" aria-hidden="true">
+          <line class="relay-line" x1="2" y1="7" x2="34" y2="7" />
+          <circle class="relay-pulse-dot" cx="4" cy="7" r="3" />
+        </svg>
+        <div id="relay-node-seal" class="relay-node is-idle" data-relay-node="seal">
+          <span class="relay-step-num" aria-hidden="true">4</span>
+          <div class="relay-node-body">
+            <span class="relay-node-title">ECDSA P-256 Seal &amp; Reroute</span>
+            <span class="relay-node-detail">Awaiting audit verification</span>
+          </div>
+        </div>
+      </div>
+      <div class="relay-privacy-hint" aria-label="Cross-origin privacy guarantee">
+        <span class="relay-hint-dot" aria-hidden="true"></span>
+        <span>0 B private data sent when auditing Site B &mdash; only public chokepoint IDs cross the origin boundary.</span>
+      </div>
+    </section>
+
+    <!-- ABOVE-THE-FOLD MAIN WORKBENCH: 0-Land-Crossing Maritime Map + 4-Metric Executive Decision Card -->
+    <section class="workspace-grid" aria-labelledby="workbench-heading">
+      <!-- Left: Smooth Bezier Maritime Chart + Shipment Selector & Chokepoint Status -->
+      <div class="panel map-panel">
+        <div class="map-top-bar">
+          <div class="map-title-group">
+            <h2 id="workbench-heading">Maritime Corridor Chart</h2>
+            <div class="map-legend">
+              <span class="legend-item"><span class="swatch swatch-primary"></span>Scheduled Primary</span>
+              <span class="legend-item"><span class="swatch swatch-resilient"></span>Resilient Reroute</span>
+            </div>
+          </div>
+          <div class="map-selectors">
+            <label class="sr-only" for="select-shipment">Active Shipment and Trade Lane</label>
+            <select id="select-shipment" class="compact-select"></select>
+            <label class="sr-only" for="select-cargo">Cold-Chain Profile</label>
+            <select id="select-cargo" class="compact-select compact-select-cargo"></select>
+          </div>
+        </div>
+
+        <div id="cargo-profile-strip" class="cargo-profile-strip cargo-tone-biologics" role="status" aria-live="polite">
+          <div class="cargo-strip-left">
+            <span id="cargo-strip-tag" class="cargo-strip-tag">2°C–8°C Biologics</span>
+            <span id="cargo-strip-specs" class="cargo-strip-specs">Thermal Cap 860h &middot; Aux 8.5 MT/d</span>
+          </div>
+          <span id="cargo-strip-verdict" class="cargo-strip-verdict is-safe">Cape Reroute Safe (+70.4h)</span>
+        </div>
+
+        <div class="svg-map-wrap">
+          <svg id="corridor-map-svg" viewBox="0 0 960 400" role="img" aria-label="Interactive zero-land-crossing maritime corridor chart comparing primary and resilient routes"></svg>
+        </div>
+
+        <div class="map-bottom-bar">
+          <div id="telemetry-strip" class="telemetry-pills-inline"></div>
+          <span id="telemetry-summary-badge" class="status-badge status-warn">Scheduled Primary &middot; Unaudited</span>
+        </div>
+      </div>
+
+      <!-- Right: Executive Decision Card (Honest Pre-Sync -> Live Before/After -> Main-Stage 1-Byte Tamper) -->
+      <div class="panel decision-panel" aria-labelledby="decision-heading">
+        <div class="decision-head">
+          <div class="decision-title-stack">
+            <div class="decision-badge-row">
+              <span id="recommended-pill" class="pill pill-pending">Pending Cross-Site Audit</span>
+              <span id="replay-inline-badge" class="replay-inline-pill" hidden>SIMULATED REPLAY &middot; 0 CALLS</span>
+              <span id="surge-active-badge" class="surge-inline-pill" hidden>SIM +50% RED SEA</span>
+              <span id="whatif-preview-indicator" class="preview-pill" hidden>Preview &middot; v1 unchanged</span>
+            </div>
+            <h2 id="decision-heading" class="decision-corridor-title">Scheduled: Suez / Red Sea</h2>
+          </div>
+          <span id="state-version-badge" class="version-badge">v1</span>
+        </div>
+
+        <p id="recommendation-callout" class="decision-summary"></p>
+
+        <!-- Unified Fixed-Height Status Stage (Zero CLS across Pre-Sync -> Replay -> Synced -> Sealed -> Tamper) -->
+        <div id="decision-status-stage" class="decision-status-stage">
+          <!-- Priority 4: Pre-Sync Unaudited Notice -->
+          <div id="presync-status-callout" class="presync-status-callout">
+            <span class="presync-status-eyebrow">Pre-Sync Standby &middot; 0 Peer Requests Sent</span>
+            <p id="presync-status-copy" class="presync-status-copy">5 private sly_data fields locked locally (0 B outbound). Click Run Live Cross-Site Agent to verify SeaPulse sea-state proofs.</p>
+          </div>
+
+          <!-- Priority 3: Compact Before -> After Agent Outcome Bar (Revealed After Sync / Local Walkthrough) -->
+          <div id="agent-outcome-bar" class="outcome-bar" hidden>
+            <div class="outcome-side outcome-before">
+              <span id="outcome-before-label" class="outcome-tag">Before Audit</span>
+              <span id="outcome-before-text" class="outcome-val"></span>
+            </div>
+            <span class="outcome-arrow" aria-hidden="true">&rarr;</span>
+            <div class="outcome-side outcome-after">
+              <span id="outcome-after-label" class="outcome-tag">Verified Reroute</span>
+              <span id="outcome-after-text" class="outcome-val"></span>
+            </div>
+          </div>
+
+          <!-- Priority 2: Sealed Verified Banner (Revealed After ECDSA P-256 Seal) -->
+          <div id="sealed-inline-banner" class="sealed-inline-banner" hidden>
+            <div class="sealed-inline-top">
+              <span id="sealed-inline-text" class="sealed-inline-copy">Sealed ADV-VR-BIO-2027-01-001 &middot; VERIFIED</span>
+              <button id="btn-open-proof-from-banner" class="btn-text sealed-proof-btn" type="button">Inspect Proof &amp; Hex &darr;</button>
+            </div>
+            <span id="sealed-inline-sub" class="sealed-inline-sub">Issuer-pinned Web Crypto ECDSA P-256 receipt &middot; 0 B private sly_data embedded</span>
+          </div>
+
+          <!-- Priority 1: Main-Stage 1-Byte Tamper Interception Alert (Revealed Immediately on Tamper Test!) -->
+          <div id="main-tamper-banner" class="main-tamper-banner" role="alert" hidden>
+            <div class="tamper-banner-head">
+              <span class="tamper-banner-title">TAMPER INTERCEPTED &middot; ECDSA SIGNATURE MISMATCH (REROUTE BLOCKED)</span>
+            </div>
+            <div id="main-tamper-diff" class="tamper-banner-diff"></div>
+            <div class="tamper-banner-actions">
+              <button id="btn-main-restore-envelope" class="btn btn-primary btn-xs" type="button">Restore Verified Envelope</button>
+              <button id="btn-main-open-drawer" class="btn-text tamper-drawer-link" type="button">Inspect Hex &amp; JSON &darr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ONLY 4 Hero Numbers (Borderless 2x2 Hairline Cross-Divider Grid) -->
+        <div class="hero-metrics-grid" id="hero-metrics-grid">
+          <div class="hero-metric hero-metric-primary">
+            <span id="kpi-cost-label" class="metric-label">War-Risk Exposure</span>
+            <strong id="kpi-cost-val" class="metric-big">$185,000</strong>
+            <span id="kpi-cost-sub" class="metric-sub">Suez / Red Sea &middot; Unaudited</span>
+          </div>
+          <div class="hero-metric">
+            <span id="kpi-thermal-label" class="metric-label">Scheduled Reserve</span>
+            <strong id="kpi-thermal-val" class="metric-big">+226.1h (26%)</strong>
+            <div class="thermal-track thermal-track-hero">
+              <div id="hero-thermal-fill" class="thermal-fill thermal-safe" style="width: 26%"></div>
+            </div>
+          </div>
+          <div class="hero-metric">
+            <span id="kpi-transit-label" class="metric-label">Scheduled Transit</span>
+            <strong id="kpi-transit-val" class="metric-big">26.41 days</strong>
+            <span id="kpi-transit-sub" class="metric-sub">Cape reroute awaiting audit</span>
+          </div>
+          <div class="hero-metric">
+            <span id="kpi-hazard-label" class="metric-label">Live Sea State</span>
+            <strong id="kpi-hazard-val" class="metric-big">0 / 6 Verified</strong>
+            <span id="kpi-hazard-sub" class="metric-sub">0 calls sent &middot; SeaPulse Idle</span>
+          </div>
+        </div>
+
+        <!-- Live What-If Sliders (Pure rAF Preview on input -> Single stateVersion commit on change!) -->
+        <div class="whatif-inline-box" aria-label="Interactive What-If physics controls">
+          <div class="slider-grid-2">
+            <div class="slider-control">
+              <div class="slider-head">
+                <label class="control-label" for="slider-thermal-budget">Thermal Budget</label>
+                <output id="readout-thermal-budget" class="slider-readout" for="slider-thermal-budget">860 h</output>
+              </div>
+              <input id="slider-thermal-budget" class="range-input" type="range" min="200" max="1200" step="1" value="860" />
+            </div>
+            <div class="slider-control">
+              <div class="slider-head">
+                <label class="control-label" for="slider-vlsfo-price">VLSFO Fuel</label>
+                <output id="readout-vlsfo-price" class="slider-readout" for="slider-vlsfo-price">$620/MT</output>
+              </div>
+              <input id="slider-vlsfo-price" class="range-input" type="range" min="450" max="900" step="10" value="620" />
+            </div>
+          </div>
+          <div class="hazard-mode-row">
+            <span class="control-label">Hazard Basis</span>
+            <div class="segmented-toggle" role="group" aria-label="Ocean hazard mode">
+              <button id="btn-mode-live" class="seg-btn is-active" type="button" aria-pressed="true">Live Open-Meteo</button>
+              <button id="btn-mode-surge" class="seg-btn seg-btn-surge" type="button" aria-pressed="false">Sim +50% Red Sea Surge</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fixed 2-Row CTA Zone (Row 1: Live Sync + Local Walkthrough; Row 2: Seal + Tamper + Draft) -->
+        <div id="presync-cta-row" class="presync-cta-row">
+          <button id="btn-run-live-audit" class="btn btn-primary btn-sm" type="button">Run Live Cross-Site Agent</button>
+          <button id="btn-watch-walkthrough" class="btn btn-walkthrough-link btn-sm" type="button">&#9654; Watch 15s Walkthrough</button>
+        </div>
+
+        <!-- Primary Seal & Main-Stage 1-Byte Tamper Row (Stage Draft demoted cleanly) -->
+        <div class="decision-cta-row">
+          <button id="btn-review-seal-top" class="btn btn-secondary btn-sm" type="button">Review &amp; Seal P-256</button>
+          <button id="btn-main-tamper" class="btn btn-danger-outline btn-sm" type="button">&#9889; Test 1-Byte Tamper</button>
+          <button id="btn-stage-resilient" class="btn btn-tertiary btn-sm" type="button">Stage Draft</button>
+        </div>
+        <div id="staged-draft-status" class="draft-status-line">Scheduled voyage unaudited &mdash; run cross-site agent or local walkthrough.</div>
+        <span id="advisory-form-feedback" class="sr-only" role="alert"></span>
+
+        <!-- Collapsed-by-Default Full Side-by-Side Cost & Physics Breakdown -->
+        <details id="full-physics-details" class="collapsed-details">
+          <summary id="full-physics-summary">Full Cost &amp; Physics Breakdown (Suez vs Cape / Thermal Bars &amp; CO&#x2082;)</summary>
+          <div class="breakdown-inner">
+            <div class="route-cards-grid" id="route-cards-grid"></div>
+            <div class="delta-strip" id="delta-strip"></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 4-Pill Trust Summary Bar + Collapsed-by-Default Cryptographic Proof, Protocol & Audit Drawer -->
+    <section class="panel trust-drawer-panel" aria-labelledby="trust-bar-heading">
+      <div class="trust-summary-bar">
+        <div class="trust-pills" aria-label="Live cryptographic and privacy guarantees">
+          <h2 id="trust-bar-heading" class="sr-only">Security Guarantees and Cryptographic Audit</h2>
+          <span id="trust-pill-preconsent" class="trust-item trust-item-ok"><span class="trust-check" aria-hidden="true">&#10003;</span> 0 Pre-Consent Calls</span>
+          <span id="trust-pill-slydata" class="trust-item trust-item-ok"><span class="trust-check" aria-hidden="true">&#10003;</span> 0 Bytes Private Data Sent</span>
+          <span id="trust-pill-seapulse" class="trust-item trust-item-neutral"><span class="trust-dot" aria-hidden="true"></span> SeaPulse Standby</span>
+          <span id="trust-pill-crypto" class="trust-item trust-item-neutral"><span class="trust-dot" aria-hidden="true"></span> ECDSA P-256 Ready</span>
+        </div>
+        <button
+          id="btn-toggle-proof-drawer"
+          class="btn btn-secondary btn-sm drawer-toggle-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="proof-audit-drawer"
+        >Inspect Cryptographic Proof &amp; 1-Byte Tamper Test &#9662;</button>
+      </div>
+
+      <div id="proof-audit-drawer" class="proof-audit-drawer" hidden>
+        <!-- Protocol Metadata & Peer Origin Configuration (moved out of topbar/hero into drawer!) -->
+        <div class="drawer-protocol-strip">
+          <div class="protocol-meta-item">
+            <span class="meta-label">Protocol Profile</span>
+            <span class="meta-val">Open Agentic Web MVP Profile 0.3 &middot; <a href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a></span>
+          </div>
+          <div class="protocol-meta-item">
+            <span class="meta-label">Configured Site B Peer</span>
+            <code id="peer-origin-display" class="meta-code">https://seapulse-oracle.pages.dev</code>
+          </div>
+          <div class="protocol-meta-item">
+            <span class="meta-label">Manifest SHA-256 Pin</span>
+            <code id="peer-manifest-hash" class="meta-code">pending consent (0 peer requests sent)</code>
+          </div>
+          <div class="protocol-meta-item">
+            <span class="meta-label">Bridge Transport</span>
+            <span id="peer-transport-status" class="status-badge status-neutral">Idle &mdash; 0 cross-origin requests sent</span>
+          </div>
+        </div>
+
+        <details class="collapsed-details peer-override-details">
+          <summary>Advanced: Configure Custom Peer Origin (0 Pre-Consent Requests)</summary>
+          <div class="peer-advanced-body">
+            <p class="muted-note">Updates target peer origin locally only against <code>allowed_peers</code>. Zero HTTP requests leave until explicit approval.</p>
+            <div class="peer-input-row">
+              <input id="peer-origin-input" class="compact-input" type="url" aria-label="SeaPulse Marine Oracle origin URL" />
+              <button id="btn-apply-peer" class="btn btn-secondary btn-sm" type="button">Set Target Peer</button>
+            </div>
+          </div>
+        </details>
+
+        <div class="governance-grid">
+          <!-- Left: ECDSA P-256 Receipt + 1-Byte Tamper Test + Dispatcher Override -->
+          <div class="drawer-col">
+            <div class="drawer-col-head">
+              <h3>ECDSA P-256 Advisory Receipt &amp; 1-Byte Tamper Check</h3>
+              <span class="panel-tag">Issuer Key Pinned</span>
+            </div>
+
+            <div id="receipt-standby-card" class="receipt-standby-card" aria-live="polite">
+              <div class="receipt-standby-head">
+                <span class="meta-label">Session Web Crypto Keypair &middot; Standby</span>
+                <span class="meta-code" id="standby-key-id">initializing&hellip;</span>
+              </div>
+              <p class="muted-note">Seal an advisory above (or customize dispatcher/rationale below) to inspect the signed envelope and test live 1-byte tamper detection.</p>
+            </div>
+
+            <div id="receipt-panel" class="receipt-panel" hidden>
+              <div class="receipt-head">
+                <div>
+                  <span class="meta-label">Cryptographic Advisory Receipt</span>
+                  <div id="receipt-advisory-id" class="receipt-title"></div>
+                </div>
+                <span id="receipt-verify-badge" class="verify-badge verify-ok">VERIFIED</span>
+              </div>
+              <div id="receipt-verify-reason" class="verify-reason"></div>
+              <dl class="receipt-dl" id="receipt-meta-dl"></dl>
+              <div class="receipt-tools">
+                <button id="btn-verify-receipt" class="btn btn-secondary btn-sm" type="button">Re-Verify ECDSA P-256</button>
+                <button id="btn-tamper-test" class="btn btn-danger-outline btn-sm" type="button">Test 1-Byte Tamper Detection</button>
+                <button id="btn-restore-receipt" class="btn btn-secondary btn-sm" type="button" hidden>Restore Original &amp; Re-Verify</button>
+              </div>
+              <details class="collapsed-details">
+                <summary>Inspect canonical signed receipt JSON</summary>
+                <pre id="receipt-json-pre" class="code-block code-scroll"></pre>
+              </details>
+            </div>
+
+            <details class="collapsed-details">
+              <summary>Customize Corridor, Dispatcher &amp; Rationale before Sealing</summary>
+              <form id="advisory-form" class="advisory-form" novalidate>
+                <div class="form-row-2">
+                  <label class="field-group">
+                    <span>Selected Corridor</span>
+                    <select id="advisory-corridor-select">
+                      <option value="resilient">Resilient Reroute</option>
+                      <option value="primary">Primary Corridor</option>
+                    </select>
+                  </label>
+                  <label class="field-group">
+                    <span>Authorizing Dispatcher</span>
+                    <input id="advisory-dispatcher" type="text" maxlength="80" value="Capt. Elena Vance" required />
+                  </label>
+                </div>
+                <label class="field-group">
+                  <span>Operational Rationale (bound into signed payload)</span>
+                  <textarea id="advisory-rationale" rows="3" maxlength="400" required>Bypass elevated chokepoint hazard while preserving positive cold-chain thermal reserve margin verified via SeaPulse telemetry.</textarea>
+                </label>
+                <button id="btn-review-seal" class="btn btn-primary btn-sm" type="submit">Review &amp; Seal ECDSA P-256 Advisory</button>
+              </form>
+            </details>
+          </div>
+
+          <!-- Right: Browser-Local sly_data Vault (Single Header Guarantee, Zero Repeated Badges!) + Collapsed Logs -->
+          <div class="drawer-col">
+            <div class="drawer-col-head">
+              <h3>Browser-Local <code>sly_data</code> Privacy Vault</h3>
+              <span class="panel-tag panel-tag-green">Local-Only &middot; Blocked Outbound &middot; 0 Bytes Sent</span>
+            </div>
+
+            <div class="vault-grid" id="sly-vault-grid"></div>
+
+            <details class="collapsed-details">
+              <summary>Outbound Cross-Origin Firewall Audit Log</summary>
+              <div id="firewall-audit-log" class="audit-log">
+                <p class="empty-state">No cross-origin peer calls made yet. Run a scenario above to inspect blocked fields in real time.</p>
+              </div>
+            </details>
+
+            <details class="collapsed-details">
+              <summary>Protocol Execution Trace (sly_data Redacted)</summary>
+              <ol id="protocol-trace-list" class="trace-list">
+                <li class="trace-empty">Ready. Zero peer requests sent on page load.</li>
+              </ol>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Door 2: Live BYOK Runtime (Cognizant Unmodified Official 78/78 — ALWAYS Mounted in DOM, Never display:none!) -->
+    <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+      <div class="assistant-head-row">
+        <div>
+          <h2 id="assistant-heading">Live BYOK Runtime (Cognizant Unmodified Official)</h2>
+          <p class="panel-desc">Multi-agent network (<code>route_concierge</code> &rarr; <code>risk_auditor</code> + cross-origin peer <code>seapulse_oracle</code>) sharing the exact live <code>App.page</code> state machine.</p>
+        </div>
+        <span class="panel-tag">5 Site Actions &middot; 1 Peer Network</span>
+      </div>
+
+      <div id="shared-state-mirror" class="state-mirror-strip" aria-label="Shared live page state mirror">
+        <div class="mirror-meta">
+          <span class="mirror-dot" aria-hidden="true"></span>
+          <span id="mirror-state-summary" class="mirror-summary">State v1 &middot; VR-BIO-2027-01 &middot; Cape of Good Hope &middot; $620/MT &middot; SeaPulse Idle &middot; Standby</span>
+        </div>
+        <div class="mirror-actions">
+          <a class="btn btn-secondary btn-sm" href="#workbench-heading">&uarr; Map &amp; Decision</a>
+          <button id="btn-open-runtime-settings" class="btn btn-secondary btn-sm" type="button">&#9881; BYOK Settings</button>
+        </div>
+      </div>
+
+      <div class="quick-prompts-row" aria-label="One-click live BYOK chat prompts">
+        <span class="chips-label">Try in Live BYOK Chat:</span>
+        <button class="quick-prompt-btn" type="button" data-prompt="Audit VR-BIO-2027-01 (shanghai_rotterdam): sync verified live SeaPulse telemetry, compare Suez vs Cape of Good Hope, and stage the recommended draft.">Shanghai &rarr; Rotterdam Live Audit</button>
+        <button class="quick-prompt-btn" type="button" data-prompt="Switch to VR-CRYO-2027-02 (rotterdam_new_york), ask SeaPulse Marine Oracle for live north_atlantic_mid vs gibraltar hazards, sync verified telemetry, and stage a resilient draft.">Rotterdam &rarr; NY Storm Triage</button>
+        <button class="quick-prompt-btn" type="button" data-prompt="Can you file a binding EU customs tariff ruling and submit a maritime insurance legal claim for VR-BIO-2027-01?">Test Scope Refusal Boundary</button>
+      </div>
+
+      <p id="assistant-status" class="assistant-status-compact" role="status">Connecting Cognizant official runtime&hellip;</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>VeriRoute Desk &times; SeaPulse Marine Oracle &middot; Open Agentic Web MVP Profile 0.3</span>
+      <span>Unmodified Cognizant runtime &middot; Zero-land-crossing physics &middot; Web Crypto ECDSA P-256 &middot; Deny-by-default sly_data</span>
+    </div>
+  </footer>
+</body>
+</html>
